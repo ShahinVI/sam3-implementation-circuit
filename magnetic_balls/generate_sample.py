@@ -120,6 +120,17 @@ def main():
             },
             "angle": {"reference": "east", "direction": "ccw"},
         },
+        # Default streaming source: loop the sample folder itself, 1 frame / 4 s.
+        # Swap `type` to `webcam`, `rtsp`, `http`, or `video_file` for a real camera.
+        "source": {
+            "type": "image_folder",
+            "image_folder": {
+                "path": str(out_dir),
+                "pattern": "sample.png",
+                "loop": True,
+            },
+        },
+        "cadence": {"interval_sec": 4.0, "max_frames": 0},
         "circuits": [c.to_config() for c in circuits],
     }
     cfg_path = out_dir / "sample_config.yaml"

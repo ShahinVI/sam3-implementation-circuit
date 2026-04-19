@@ -9,6 +9,15 @@ detection:
   angle:
     reference: east
     direction: ccw
+source:
+  type: image_folder
+  image_folder:
+    path: nawwar/magnetic_balls/sample
+    pattern: sample.png
+    loop: true
+cadence:
+  interval_sec: 4.0
+  max_frames: 0
 circuits:
 - name: large
   shape: stadium

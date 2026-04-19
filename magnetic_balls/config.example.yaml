@@ -16,6 +16,41 @@ detection:
     reference: east                # 0° = east (3 o'clock). Fixed for now.
     direction: ccw                 # counter-clockwise. Fixed for now.
 
+# ------------------------------------------------------------------
+# stream.py reads the next two blocks. Only ONE `source` sub-block is
+# consumed — the one named by `source.type`. The rest are ignored but
+# kept here so the YAML documents every option.
+# ------------------------------------------------------------------
+
+source:
+  type: rtsp                       # webcam | rtsp | http | video_file | image_folder
+
+  webcam:                          # used when type == webcam
+    index: 0                       # 0 = default camera
+    width: 1920                    # optional resolution hints (backend-dependent)
+    height: 1080
+    # fps: 30
+
+  rtsp:                            # used when type == rtsp
+    url: "rtsp://username:password@192.168.1.10:554/Streaming/Channels/101"
+    transport: tcp                 # "tcp" (reliable, default) or "udp" (low-latency)
+
+  http:                            # used when type == http (MJPEG / HLS / ...)
+    url: "http://cam.local/stream.mjpg"
+
+  video_file:                      # used when type == video_file (pre-recorded)
+    path: "./recording.mp4"
+    start_sec: 0                   # skip the first N seconds of the file
+
+  image_folder:                    # used when type == image_folder (batch from disk)
+    path: "./frames/"
+    pattern: "*.jpg"
+    loop: false                    # loop the folder forever when the end is reached
+
+cadence:
+  interval_sec: 4.0                # process one frame every N seconds
+  max_frames: 0                    # 0 = run forever; >0 = stop after N samples
+
 # Exactly THREE circuits. Names must be: large, medium, small.
 circuits:
 

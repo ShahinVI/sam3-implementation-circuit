@@ -51,13 +51,20 @@ Once you have a photo of the actual physical setup (3 concentric oval tracks dra
 
 2. **Fill in the outputs** — open the YAML and replace the placeholder `large_output_00, large_output_01, …` strings with the real values you want to emit for each section. See **[docs/04_config_schema.md](./docs/04_config_schema.md)**.
 
-3. **Run detection** — on any subsequent image taken with that same camera placement:
+3. **Run detection** on a single still photo:
    ```bash
    uv --project mlx_sam3 run python magnetic_balls/detect.py \
        --image  path/to/new_scene.jpg \
        --config path/to/your_config.yaml
    ```
    The script prints 3 outputs, one per circuit.
+
+4. **Or run against a live feed** — camera, RTSP, HTTP, video file, or watched folder. Configure the source in the YAML (`source:` + `cadence:` blocks — see [docs/05_streaming.md](./docs/05_streaming.md)) and run:
+   ```bash
+   uv --project mlx_sam3 run python magnetic_balls/stream.py \
+       --config path/to/your_config.yaml --show
+   ```
+   One JSON line of results is emitted per sampled frame (default: 1 sample every 4 s).
 
 ---
 
@@ -69,14 +76,17 @@ magnetic_balls/
 ├── docs/
 │   ├── 01_overview.md           # end-to-end explanation with pictures
 │   ├── 02_calibration.md        # how calibrate.py works, all 3 modes
-│   ├── 03_detection.md          # how detect.py works
-│   └── 04_config_schema.md      # every YAML field explained
+│   ├── 03_detection.md          # how detect.py works on a single image
+│   ├── 04_config_schema.md      # every YAML field explained
+│   └── 05_streaming.md          # live feeds: source types, cadence, grabber
 ├── generate_sample.py           # creates a synthetic test scene + config
 ├── calibrate.py                 # interactive / SAM-based calibration
-├── detect.py                    # runtime inference + output mapping
+├── detect.py                    # single-image inference + output mapping
+├── stream.py                    # live feed (camera / RTSP / HTTP / video / folder)
 ├── config.example.yaml          # annotated config template
 └── lib/
-    ├── circuits.py              # ellipse math, section math
+    ├── circuits.py              # track geometry (stadium / ellipse)
+    ├── drawing.py               # OpenCV drawing of tracks, ticks, labels
     ├── sam_runner.py            # thin wrapper around mlx_sam3
     └── output_mapper.py         # section → output lookup
 ```

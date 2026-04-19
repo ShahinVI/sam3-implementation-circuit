@@ -85,15 +85,27 @@ def resolve_image_path(config_path: Path, cfg: dict, override: Path | None) -> P
     raise FileNotFoundError(f"could not locate image {raw} (config: {config_path})")
 
 
-def run(image_path: Path, cfg: dict) -> List[dict]:
+def run_image(image: Image.Image, cfg: dict) -> List[dict]:
+    """Same as run() but takes an already-loaded PIL image.
+
+    Use this when streaming — you don't want to round-trip through the disk
+    for every video frame.
+    """
     circuits = circuits_from_config(cfg)
     det_cfg = cfg.get("detection", {}).get("sam3", {})
     prompt = det_cfg.get("ball_prompt", "small dark ball")
     conf = float(det_cfg.get("confidence_threshold", 0.3))
 
-    image = Image.open(image_path).convert("RGB")
     ball_xys = find_balls(image, prompt=prompt, confidence=conf, want=len(circuits))
+    return _balls_to_results(ball_xys, circuits)
 
+
+def run(image_path: Path, cfg: dict) -> List[dict]:
+    image = Image.open(image_path).convert("RGB")
+    return run_image(image, cfg)
+
+
+def _balls_to_results(ball_xys, circuits) -> List[dict]:
     # Assign each ball to the circuit whose perimeter is closest.
     # We iterate in ball-score order (find_balls already sorted) and consume
     # each circuit at most once so we always emit exactly len(circuits) outputs.
