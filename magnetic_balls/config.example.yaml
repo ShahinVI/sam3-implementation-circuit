@@ -1,0 +1,51 @@
+# magnetic_balls / config.example.yaml
+# ---------------------------------------
+# Human-editable calibration + runtime config.
+# See magnetic_balls/docs/04_config_schema.md for the full field reference.
+
+image:
+  path: sample/sample.png          # path to the image used for calibration
+  width: 1024
+  height: 768
+
+detection:
+  sam3:
+    ball_prompt: "small dark ball" # SAM 3 text prompt for the magnetic balls
+    confidence_threshold: 0.3      # drop detections below this score
+  angle:
+    reference: east                # 0° = east (3 o'clock). Fixed for now.
+    direction: ccw                 # counter-clockwise. Fixed for now.
+
+# Exactly THREE circuits. Names must be: large, medium, small.
+circuits:
+
+  - name: large
+    center: [512.0, 384.0]         # (cx, cy) in image pixels
+    size: [820.0, 520.0]           # [full_width, full_height] of the ellipse
+    rotation: 0.0                  # degrees, CCW from the image x-axis
+    num_sections: 50               # how many equal wedges to slice the circuit into
+    outputs:                       # MUST have num_sections entries (one per section)
+      - large_output_00
+      - large_output_01
+      # ... 50 entries total ...
+      - large_output_49
+
+  - name: medium
+    center: [512.0, 384.0]
+    size: [520.0, 330.0]
+    rotation: 0.0
+    num_sections: 30
+    outputs:
+      - medium_output_00
+      # ... 30 entries total ...
+      - medium_output_29
+
+  - name: small
+    center: [512.0, 384.0]
+    size: [260.0, 160.0]
+    rotation: 0.0
+    num_sections: 20
+    outputs:
+      - small_output_00
+      # ... 20 entries total ...
+      - small_output_19

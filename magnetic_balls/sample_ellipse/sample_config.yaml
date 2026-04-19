@@ -1,0 +1,145 @@
+image:
+  path: sample_ellipse/sample.png
+  width: 1024
+  height: 768
+detection:
+  sam3:
+    ball_prompt: small dark ball
+    confidence_threshold: 0.3
+  angle:
+    reference: east
+    direction: ccw
+circuits:
+- name: large
+  shape: ellipse
+  center:
+  - 512.0
+  - 384.0
+  size:
+  - 820
+  - 520
+  rotation: 0.0
+  num_sections: 50
+  outputs:
+  - large_output_00
+  - large_output_01
+  - large_output_02
+  - large_output_03
+  - large_output_04
+  - large_output_05
+  - large_output_06
+  - large_output_07
+  - large_output_08
+  - large_output_09
+  - large_output_10
+  - large_output_11
+  - large_output_12
+  - large_output_13
+  - large_output_14
+  - large_output_15
+  - large_output_16
+  - large_output_17
+  - large_output_18
+  - large_output_19
+  - large_output_20
+  - large_output_21
+  - large_output_22
+  - large_output_23
+  - large_output_24
+  - large_output_25
+  - large_output_26
+  - large_output_27
+  - large_output_28
+  - large_output_29
+  - large_output_30
+  - large_output_31
+  - large_output_32
+  - large_output_33
+  - large_output_34
+  - large_output_35
+  - large_output_36
+  - large_output_37
+  - large_output_38
+  - large_output_39
+  - large_output_40
+  - large_output_41
+  - large_output_42
+  - large_output_43
+  - large_output_44
+  - large_output_45
+  - large_output_46
+  - large_output_47
+  - large_output_48
+  - large_output_49
+- name: medium
+  shape: ellipse
+  center:
+  - 512.0
+  - 384.0
+  size:
+  - 520
+  - 330
+  rotation: 0.0
+  num_sections: 30
+  outputs:
+  - medium_output_00
+  - medium_output_01
+  - medium_output_02
+  - medium_output_03
+  - medium_output_04
+  - medium_output_05
+  - medium_output_06
+  - medium_output_07
+  - medium_output_08
+  - medium_output_09
+  - medium_output_10
+  - medium_output_11
+  - medium_output_12
+  - medium_output_13
+  - medium_output_14
+  - medium_output_15
+  - medium_output_16
+  - medium_output_17
+  - medium_output_18
+  - medium_output_19
+  - medium_output_20
+  - medium_output_21
+  - medium_output_22
+  - medium_output_23
+  - medium_output_24
+  - medium_output_25
+  - medium_output_26
+  - medium_output_27
+  - medium_output_28
+  - medium_output_29
+- name: small
+  shape: ellipse
+  center:
+  - 512.0
+  - 384.0
+  size:
+  - 260
+  - 160
+  rotation: 0.0
+  num_sections: 20
+  outputs:
+  - small_output_00
+  - small_output_01
+  - small_output_02
+  - small_output_03
+  - small_output_04
+  - small_output_05
+  - small_output_06
+  - small_output_07
+  - small_output_08
+  - small_output_09
+  - small_output_10
+  - small_output_11
+  - small_output_12
+  - small_output_13
+  - small_output_14
+  - small_output_15
+  - small_output_16
+  - small_output_17
+  - small_output_18
+  - small_output_19
